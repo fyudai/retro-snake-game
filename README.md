@@ -1,36 +1,156 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐍 Retro Snake
 
-## Getting Started
+A modern, neon-styled retro Snake game built with Next.js. Playable on desktop and mobile devices with responsive controls and smooth 60fps canvas rendering.
 
-First, run the development server:
+![Retro Snake](https://img.shields.io/badge/Next.js-15-black?style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+- **Neon Retro Aesthetic** — Dark gradient background with glowing neon elements
+- **Smooth Canvas Rendering** — 60fps with `devicePixelRatio` scaling for crisp display on all screens
+- **Progressive Difficulty** — Speed increases every 50 points
+- **Two Food Types** — Pink normal food (+10 points) and gold bonus food (+30 points, expires in 5 seconds)
+- **Particle Effects** — Colorful explosions when food is collected
+- **Procedural Sound Effects** — Retro beeps for collecting food, level up, and game over
+- **Cross-Platform Controls** — Keyboard/WASD on desktop, swipe + virtual D-pad on mobile
+- **High Score Persistence** — Saved to localStorage
+- **Kid-Friendly UI** — Simple instructions and encouraging game over messages
+
+## 🎮 How to Play
+
+### Desktop
+- **Move:** Arrow keys or WASD
+- **Pause:** Spacebar
+
+### Mobile
+- **Move:** Swipe on the game board or use the on-screen D-pad
+- **Pause:** Tap the pause button
+
+### Objective
+Guide the snake to eat food without biting yourself! Collect pink food for 10 points and grab the golden food for 30 points before it disappears. The snake gets faster as your score increases.
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 15 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 + CSS Custom Properties |
+| Rendering | HTML5 Canvas 2D |
+| Game Loop | `requestAnimationFrame` with delta-time accumulator |
+| Audio | Web Audio API (procedural generation) |
+| Fonts | Press Start 2P (Google Fonts) |
+
+## 📂 Project Structure
+
+```
+snake-game/
+├── src/
+│   ├── game/           # Core game logic
+│   │   ├── engine.ts   # Game loop, collision, scoring
+│   │   ├── snake.ts    # Movement and growth
+│   │   ├── food.ts     # Food spawning and expiration
+│   │   ├── particles.ts # Visual effects
+│   │   └── types.ts    # TypeScript interfaces
+│   ├── components/     # React components
+│   │   ├── GameBoard.tsx  # Canvas rendering
+│   │   ├── HUD.tsx        # Score display
+│   │   ├── Controls.tsx   # Mobile D-pad
+│   │   └── Overlay.tsx    # Start/Game Over/Pause screens
+│   ├── hooks/          # Custom React hooks
+│   │   ├── useGameLoop.ts  # Animation loop
+│   │   ├── useHighScore.ts # localStorage persistence
+│   │   └── useSwipe.ts     # Touch gesture detection
+│   └── sound/          # Audio engine
+│       └── useAudio.ts   # Web Audio API wrapper
+└── app/                # Next.js App Router
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Prerequisites
+- Node.js 18+ (v26 recommended)
+- npm or yarn
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Installation
 
-## Learn More
+```bash
+# Clone the repository
+git clone https://github.com/fyudai/retro-snake-game.git
+cd retro-snake-game
 
-To learn more about Next.js, take a look at the following resources:
+# Install dependencies
+npm install
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Start development server
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Vercel
+### Build for Production
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Linting
+
+```bash
+npm run lint
+```
+
+## 🎨 Visual Design
+
+- **Background:** Dark gradient (`#0f0c29 → #302b63 → #24243e`) with subtle grid overlay
+- **Snake:** Gradient green body with neon glow and eye details
+- **Food:** Pulsing orbs — pink for normal, gold for bonus
+- **Grid:** 20×20 responsive canvas cells
+- **Particles:** Multi-color explosion effects on food collection
+
+## 📱 Responsive Design
+
+- Canvas scales to fit any screen size
+- Touch controls automatically shown on mobile devices
+- All touch targets meet WCAG AA minimum (48px)
+- Viewport locked to prevent zoom/scroll during gameplay
+
+## 🎵 Sound Design
+
+All sounds are procedurally generated using the Web Audio API — no external audio files needed:
+
+- **Food Collect:** Ascending tone (600Hz → 900Hz)
+- **Bonus Food:** Double ascending tone
+- **Level Up:** Arpeggio (C5 → E5 → G5 → C6)
+- **Game Over:** Descending tone (400Hz → 100Hz)
+- **Move:** Subtle click (200Hz)
+
+Toggle sound on/off using the speaker icon in the HUD.
+
+## 🏗️ Architecture
+
+The game uses a **separate render loop and game tick** pattern:
+
+1. **Render Loop** (`requestAnimationFrame`) — Runs at 60fps, handles all canvas drawing
+2. **Game Tick** (accumulator-based) — Runs at variable speed based on level, handles game logic
+
+This ensures smooth visuals independent of game speed, which increases as you play.
+
+## 📄 License
+
+MIT License — feel free to use this project for learning or as a base for your own games!
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+Built with ❤️ using Next.js and Canvas 2D
